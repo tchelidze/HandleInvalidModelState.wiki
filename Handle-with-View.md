@@ -1,6 +1,6 @@
 ## Basic usage
 
-```
+```c#
 [HttpPost]
 [TypeFilter(typeof(HandleInvalidModelWithViewActionFilterAttribute))]
 public IActionResult Create(CreateViewModel model)
@@ -18,7 +18,7 @@ In some scenario, some of the `ViewModel`'s properties needs to be initialized b
 
 having *CreateViewModel.cs*
 
-```
+```c#
 public class CreateViewModel
 {
    public int Age { get; set; }
@@ -31,7 +31,7 @@ let's define custom initializer for `CreateViewModel`
 
 *CreateViewModelInitializer .cs*
 
-```
+```c#
 public class CreateViewModelInitializer : IViewModelInitializer
 {
    public object Initialize(object viewModel)
@@ -53,13 +53,13 @@ public class CreateViewModelInitializer : IViewModelInitializer
 
 First we should register CreateViewModelInitializer as a service in `Startup.ConfigureServices` method
 
-```
+```c#
 services.AddScoped<CreateViewModelInitializer>();
 ```
 
 Then pass `CreateViewModelInitializer` to `HandleInvalidModelWithViewActionFilterAttribute` as a parameter
 
-```
+```c#
 [HttpPost]
 [TypeFilter(typeof(HandleInvalidModelWithViewActionFilterAttribute),
    Arguments = new object[]
@@ -78,7 +78,7 @@ Now `HandleInvalidModelWithViewActionFilter` will invoke `CreateViewModelInitial
 *Tips*
 - Note that `CreateViewModelInitializer` component is reusable and we can reuse it in `GET` Create action and/or in `POST` Create method later on if we decide to return `Create` view again.
 
-```
+```c#
 private readonly CreateViewModelInitializer _createViewModelInitializer;
 
 public DemoController(CreateViewModelInitializer createViewModelInitializer)
