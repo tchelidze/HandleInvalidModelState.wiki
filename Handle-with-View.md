@@ -6,7 +6,7 @@
 public IActionResult Create(CreateViewModel model)
 {
    // ...
-   return View();
+   return View(model);
 }
 ```
 
@@ -69,7 +69,7 @@ Then pass `CreateViewModelInitializer` to `HandleInvalidModelWithViewActionFilte
 public IActionResult Create(CreateViewModel model)
 {
    // ...
-   return View();
+   return View(model);
 }
 ```
 
