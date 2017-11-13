@@ -1,4 +1,4 @@
-Handy action filters to eliminate/automate `ModelState` validition check.
+Handy action filters to eliminate/automate `ModelState.IsValid` check.
 
 In a typical scenario, post action method starts with checking ModelState's validity and if it's invalid returning wiew with invalid model
 
